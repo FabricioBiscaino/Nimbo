@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mkdirSync, mkdtempSync, readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
@@ -359,7 +359,14 @@ test(
           _home: string,
           _state: unknown,
           targetDirectory: string,
-        ) => mkdirSync(targetDirectory, { recursive: true }),
+        ) => {
+          mkdirSync(join(targetDirectory, "prisma/mysql"), { recursive: true });
+          writeJson(join(targetDirectory, "package.json"), { version: "2.0.0" });
+          copyFileSync(
+            "prisma/mysql/schema.prisma",
+            join(targetDirectory, "prisma/mysql/schema.prisma"),
+          );
+        },
         adapt: () => {},
         pack: () => Buffer.from("fixture"),
         prepareRuntime: async () => ({ changed: false }),
