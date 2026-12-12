@@ -35,11 +35,15 @@ jobs:
       - run: npm run build
 
   mysql:
-    name: Homologar MySQL e rollback
+    name: Homologar MySQL ${{ matrix.mysql }} e rollback
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mysql: ["8.4", "9.0"]
     services:
       mysql:
-        image: mysql:8.4
+        image: mysql:${{ matrix.mysql }}
         env:
           MYSQL_ROOT_PASSWORD: isolated-root-password
           MYSQL_DATABASE: nimbo_test
