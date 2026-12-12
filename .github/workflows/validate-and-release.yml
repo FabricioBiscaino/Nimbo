@@ -34,9 +34,40 @@ jobs:
       - run: npm run check
       - run: npm run build
 
+  mysql:
+    name: Homologar MySQL e rollback
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: isolated-root-password
+          MYSQL_DATABASE: nimbo_test
+          MYSQL_USER: nimbo_test
+          MYSQL_PASSWORD: isolated-fixture-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run test:mysql
+        env:
+          NIMBO_TEST_MYSQL_URL: mysql://nimbo_test:isolated-fixture-password@127.0.0.1:3306/nimbo_test
+
   release:
     name: Publicar versão estável
-    needs: check
+    needs: [check, mysql]
     if: github.repository == 'ElorinDev/Nimbo' && github.ref == 'refs/heads/principal' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
