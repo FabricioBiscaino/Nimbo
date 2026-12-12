@@ -61,6 +61,7 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci
+      - run: npm run build
       - run: npm run test:mysql
         env:
           NIMBO_TEST_MYSQL_URL: mysql://nimbo_test:isolated-fixture-password@127.0.0.1:3306/nimbo_test
