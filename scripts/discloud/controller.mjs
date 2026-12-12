@@ -45,6 +45,9 @@ export class CloudController {
     backup = backupDatabase,
     restore = restoreDatabase,
     migrate,
+    fingerprintDatabase = fingerprint,
+    verifyDatabase = assertPreserved,
+    snapshotName = "database.sqlite",
     prepareRuntime = prepareDependencies,
     activateRuntime = activateDependencies,
     restoreRuntime = restoreDependencies,
@@ -61,6 +64,9 @@ export class CloudController {
       backup,
       restore,
       migrate,
+      fingerprintDatabase,
+      verifyDatabase,
+      snapshotName,
       prepareRuntime,
       activateRuntime,
       restoreRuntime,
@@ -87,6 +93,11 @@ export class CloudController {
       );
       const target = inside(this.home, directory, "package");
       await this.prepare(this.home, state, target);
+      if (
+        process.env.DATABASE_URL?.startsWith("mysql:") &&
+        !existsSync(join(target, "prisma/mysql/schema.prisma"))
+      )
+        throw new Error("A versão selecionada não oferece suporte a MySQL.");
       this.adapt(this.root, target);
       state.runtime = await this.prepareRuntime(
         this.root,
@@ -107,12 +118,14 @@ export class CloudController {
         this.home,
         state,
         "BACKUP",
-        "Criando um backup consistente do SQLite no volume persistente.",
+        "Criando um backup consistente do banco no volume persistente.",
       );
-      await this.backup(this.home, join(directory, "database.sqlite"));
+      await this.backup(this.home, join(directory, this.snapshotName));
       state.backupCompleted = true;
       installation(this.home, true);
-      state.fingerprint = fingerprint(join(directory, "database.sqlite"));
+      state.fingerprint = await this.fingerprintDatabase(
+        join(directory, this.snapshotName),
+      );
       const next = this.pack(
         target,
         receipt(this.home, state, state.fingerprint),
@@ -217,12 +230,12 @@ export class CloudController {
       try {
         if (
           !state.backupCompleted ||
-          !existsSync(join(directory, "database.sqlite"))
+          !existsSync(join(directory, this.snapshotName))
         )
           throw new Error("Backup de atualização ausente.");
         if (!state.committed) {
           if (state.fingerprint)
-            assertPreserved(
+            await this.verifyDatabase(
               join(this.home, "data", "nimbo.db"),
               state.fingerprint,
             );
@@ -235,7 +248,7 @@ export class CloudController {
           );
           await this.migrate();
           if (state.fingerprint)
-            assertPreserved(
+            await this.verifyDatabase(
               join(this.home, "data", "nimbo.db"),
               state.fingerprint,
             );
@@ -249,7 +262,7 @@ export class CloudController {
         );
         await this.lifecycle.verify();
         if (!state.committed && state.fingerprint)
-          assertPreserved(
+          await this.verifyDatabase(
             join(this.home, "data", "nimbo.db"),
             state.fingerprint,
           );
@@ -291,7 +304,7 @@ export class CloudController {
           throw new Error(
             "Pacote anterior ou backup ausente. Recuperação manual necessária.",
           );
-        this.restore(this.home, join(directory, "database.sqlite"));
+        await this.restore(this.home, join(directory, this.snapshotName));
         this.restoreRuntime(this.root, state);
         state.databaseRestored = true;
         state.rollbackRequested = true;
@@ -320,11 +333,17 @@ export class CloudController {
       // O snapshot já contém o esquema da versão anterior. Não reaplicar SQL
       // durante o retorno: a publicação recusada pode ter deixado arquivos extras.
       if (state.fingerprint)
-        assertPreserved(join(this.home, "data/nimbo.db"), state.fingerprint);
+        await this.verifyDatabase(
+          join(this.home, "data/nimbo.db"),
+          state.fingerprint,
+        );
       await this.lifecycle.start(true, state.id);
       await this.lifecycle.verify();
       if (state.fingerprint)
-        assertPreserved(join(this.home, "data/nimbo.db"), state.fingerprint);
+        await this.verifyDatabase(
+          join(this.home, "data/nimbo.db"),
+          state.fingerprint,
+        );
       await this.lifecycle.activate();
       phase(
         this.home,

@@ -1,0 +1,1994 @@
+[
+  {
+    "name": "Guild",
+    "dbName": "guilds",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "dbName": "id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "createdAt",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "commandSettings",
+        "type": "GuildCommandSettings",
+        "dbName": "commandSettings",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "assignments",
+        "type": "GuildAssignment",
+        "dbName": "assignments",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "auditEvents",
+        "type": "AuditEvent",
+        "dbName": "auditEvents",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "subscriptions",
+        "type": "Subscription",
+        "dbName": "subscriptions",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "subscriptionLease",
+        "type": "SubscriptionLease",
+        "dbName": "subscriptionLease",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "profile",
+        "type": "GuildProfile",
+        "dbName": "profile",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "supportTickets",
+        "type": "SupportTicket",
+        "dbName": "supportTickets",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "User",
+    "dbName": "users",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "dbName": "id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "dbName": "name",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "email",
+        "type": "String",
+        "dbName": "email",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "role",
+        "type": "UserRole",
+        "dbName": "role",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "active",
+        "type": "Boolean",
+        "dbName": "active",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "created_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "credential",
+        "type": "PasswordCredential",
+        "dbName": "credential",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "sessions",
+        "type": "WebSession",
+        "dbName": "sessions",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "assignments",
+        "type": "GuildAssignment",
+        "dbName": "assignments",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "auditEvents",
+        "type": "AuditEvent",
+        "dbName": "auditEvents",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "subscriptions",
+        "type": "Subscription",
+        "dbName": "subscriptions",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "discordAccount",
+        "type": "DiscordAccount",
+        "dbName": "discordAccount",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "reviewedRequests",
+        "type": "AdminAccessRequest",
+        "dbName": "reviewedRequests",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "passwordReset",
+        "type": "PasswordReset",
+        "dbName": "passwordReset",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "billingContact",
+        "type": "UserBillingContact",
+        "dbName": "billingContact",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "clientProfile",
+        "type": "ClientProfile",
+        "dbName": "clientProfile",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "removedAt",
+        "type": "DateTime",
+        "dbName": "removed_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "adminRoleId",
+        "type": "String",
+        "dbName": "admin_role_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "adminRole",
+        "type": "AdminRole",
+        "dbName": "adminRole",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "adminRoleId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "supportRequests",
+        "type": "SupportTicket",
+        "dbName": "supportRequests",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "supportAssigned",
+        "type": "SupportTicket",
+        "dbName": "supportAssigned",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "supportMessages",
+        "type": "SupportMessage",
+        "dbName": "supportMessages",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "PasswordCredential",
+    "dbName": "password_credentials",
+    "fields": [
+      {
+        "name": "userId",
+        "type": "String",
+        "dbName": "user_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "passwordHash",
+        "type": "String",
+        "dbName": "password_hash",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "user",
+        "type": "User",
+        "dbName": "user",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "userId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "WebSession",
+    "dbName": "web_sessions",
+    "fields": [
+      {
+        "name": "tokenHash",
+        "type": "String",
+        "dbName": "token_hash",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "userId",
+        "type": "String",
+        "dbName": "user_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "created_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "expiresAt",
+        "type": "DateTime",
+        "dbName": "expires_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "user",
+        "type": "User",
+        "dbName": "user",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "userId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "oauthAttempts",
+        "type": "OAuthAttempt",
+        "dbName": "oauthAttempts",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "GuildAssignment",
+    "dbName": "guild_assignments",
+    "fields": [
+      {
+        "name": "guildId",
+        "type": "String",
+        "dbName": "guild_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "userId",
+        "type": "String",
+        "dbName": "user_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "created_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "guild",
+        "type": "Guild",
+        "dbName": "guild",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "guildId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "user",
+        "type": "User",
+        "dbName": "user",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "userId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "AuditEvent",
+    "dbName": "audit_events",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "dbName": "id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "userId",
+        "type": "String",
+        "dbName": "user_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "guildId",
+        "type": "String",
+        "dbName": "guild_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "action",
+        "type": "String",
+        "dbName": "action",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "detail",
+        "type": "String",
+        "dbName": "detail",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "created_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "user",
+        "type": "User",
+        "dbName": "user",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "userId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "guild",
+        "type": "Guild",
+        "dbName": "guild",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "guildId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "GuildCommandSettings",
+    "dbName": "guild_command_settings",
+    "fields": [
+      {
+        "name": "guildId",
+        "type": "String",
+        "dbName": "guild_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "mode",
+        "type": "CommandMode",
+        "dbName": "mode",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "prefix",
+        "type": "String",
+        "dbName": "prefix",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "updatedAt",
+        "type": "DateTime",
+        "dbName": "updated_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "guild",
+        "type": "Guild",
+        "dbName": "guild",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "guildId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "Feature",
+    "dbName": "features",
+    "fields": [
+      {
+        "name": "code",
+        "type": "String",
+        "dbName": "code",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "dbName": "name",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "dbName": "description",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "plans",
+        "type": "PlanFeature",
+        "dbName": "plans",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "Plan",
+    "dbName": "plans",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "dbName": "id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "code",
+        "type": "String",
+        "dbName": "code",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "dbName": "name",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "dbName": "description",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "active",
+        "type": "Boolean",
+        "dbName": "active",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "created_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "features",
+        "type": "PlanFeature",
+        "dbName": "features",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "prices",
+        "type": "PlanPrice",
+        "dbName": "prices",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "PlanFeature",
+    "dbName": "plan_features",
+    "fields": [
+      {
+        "name": "planId",
+        "type": "String",
+        "dbName": "plan_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "featureCode",
+        "type": "String",
+        "dbName": "feature_code",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "plan",
+        "type": "Plan",
+        "dbName": "plan",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "planId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "feature",
+        "type": "Feature",
+        "dbName": "feature",
+        "relationToFields": [
+          "code"
+        ],
+        "relationFromFields": [
+          "featureCode"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "PlanPrice",
+    "dbName": "plan_prices",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "dbName": "id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "planId",
+        "type": "String",
+        "dbName": "plan_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "amountCents",
+        "type": "Int",
+        "dbName": "amount_cents",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "everyMonths",
+        "type": "Int",
+        "dbName": "every_months",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "created_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "plan",
+        "type": "Plan",
+        "dbName": "plan",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "planId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "subscriptions",
+        "type": "Subscription",
+        "dbName": "subscriptions",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "Subscription",
+    "dbName": "subscriptions",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "dbName": "id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "guildId",
+        "type": "String",
+        "dbName": "guild_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "userId",
+        "type": "String",
+        "dbName": "user_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "priceId",
+        "type": "String",
+        "dbName": "price_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "providerId",
+        "type": "String",
+        "dbName": "provider_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "checkoutUrl",
+        "type": "String",
+        "dbName": "checkout_url",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "status",
+        "type": "SubscriptionStatus",
+        "dbName": "status",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "providerUpdatedAt",
+        "type": "DateTime",
+        "dbName": "provider_updated_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "lastSyncedAt",
+        "type": "DateTime",
+        "dbName": "last_synced_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "created_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "guild",
+        "type": "Guild",
+        "dbName": "guild",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "guildId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "user",
+        "type": "User",
+        "dbName": "user",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "userId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "price",
+        "type": "PlanPrice",
+        "dbName": "price",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "priceId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "invoices",
+        "type": "BillingInvoice",
+        "dbName": "invoices",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "lease",
+        "type": "SubscriptionLease",
+        "dbName": "lease",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "SubscriptionLease",
+    "dbName": "subscription_leases",
+    "fields": [
+      {
+        "name": "guildId",
+        "type": "String",
+        "dbName": "guild_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "subscriptionId",
+        "type": "String",
+        "dbName": "subscription_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "guild",
+        "type": "Guild",
+        "dbName": "guild",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "guildId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "subscription",
+        "type": "Subscription",
+        "dbName": "subscription",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "subscriptionId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "BillingInvoice",
+    "dbName": "billing_invoices",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "dbName": "id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "subscriptionId",
+        "type": "String",
+        "dbName": "subscription_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "paymentId",
+        "type": "String",
+        "dbName": "payment_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "status",
+        "type": "String",
+        "dbName": "status",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "dueAt",
+        "type": "DateTime",
+        "dbName": "due_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "providerUpdatedAt",
+        "type": "DateTime",
+        "dbName": "provider_updated_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "subscription",
+        "type": "Subscription",
+        "dbName": "subscription",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "subscriptionId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "BillingWebhook",
+    "dbName": "billing_webhooks",
+    "fields": [
+      {
+        "name": "key",
+        "type": "String",
+        "dbName": "key",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "topic",
+        "type": "String",
+        "dbName": "topic",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "resourceId",
+        "type": "String",
+        "dbName": "resource_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "processedAt",
+        "type": "DateTime",
+        "dbName": "processed_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      }
+    ]
+  },
+  {
+    "name": "DiscordAccount",
+    "dbName": "discord_accounts",
+    "fields": [
+      {
+        "name": "userId",
+        "type": "String",
+        "dbName": "user_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "discordId",
+        "type": "String",
+        "dbName": "discord_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "username",
+        "type": "String",
+        "dbName": "username",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "accessToken",
+        "type": "String",
+        "dbName": "access_token",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "refreshToken",
+        "type": "String",
+        "dbName": "refresh_token",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "expiresAt",
+        "type": "DateTime",
+        "dbName": "expires_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "user",
+        "type": "User",
+        "dbName": "user",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "userId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "ClientProfile",
+    "dbName": "client_profiles",
+    "fields": [
+      {
+        "name": "userId",
+        "type": "String",
+        "dbName": "user_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "company",
+        "type": "String",
+        "dbName": "company",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "phone",
+        "type": "String",
+        "dbName": "phone",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "notes",
+        "type": "String",
+        "dbName": "notes",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "user",
+        "type": "User",
+        "dbName": "user",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "userId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "GuildProfile",
+    "dbName": "guild_profiles",
+    "fields": [
+      {
+        "name": "guildId",
+        "type": "String",
+        "dbName": "guild_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "dbName": "name",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "iconUrl",
+        "type": "String",
+        "dbName": "icon_url",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "members",
+        "type": "Int",
+        "dbName": "members",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "ownerDiscordId",
+        "type": "String",
+        "dbName": "owner_discord_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "observedAt",
+        "type": "DateTime",
+        "dbName": "observed_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "guild",
+        "type": "Guild",
+        "dbName": "guild",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "guildId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "OAuthAttempt",
+    "dbName": "oauth_attempts",
+    "fields": [
+      {
+        "name": "stateHash",
+        "type": "String",
+        "dbName": "state_hash",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "browserHash",
+        "type": "String",
+        "dbName": "browser_hash",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "verifier",
+        "type": "String",
+        "dbName": "verifier",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "action",
+        "type": "String",
+        "dbName": "action",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "guildId",
+        "type": "String",
+        "dbName": "guild_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "sessionHash",
+        "type": "String",
+        "dbName": "session_hash",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "expiresAt",
+        "type": "DateTime",
+        "dbName": "expires_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "session",
+        "type": "WebSession",
+        "dbName": "session",
+        "relationToFields": [
+          "tokenHash"
+        ],
+        "relationFromFields": [
+          "sessionHash"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "AdminAccessRequest",
+    "dbName": "admin_access_requests",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "dbName": "id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "dbName": "name",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "email",
+        "type": "String",
+        "dbName": "email",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "status",
+        "type": "String",
+        "dbName": "status",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "reviewedById",
+        "type": "String",
+        "dbName": "reviewed_by_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "created_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "reviewedAt",
+        "type": "DateTime",
+        "dbName": "reviewed_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "reviewedBy",
+        "type": "User",
+        "dbName": "reviewedBy",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "reviewedById"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "invite",
+        "type": "AdminInvite",
+        "dbName": "invite",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "AdminInvite",
+    "dbName": "admin_invites",
+    "fields": [
+      {
+        "name": "tokenHash",
+        "type": "String",
+        "dbName": "token_hash",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "requestId",
+        "type": "String",
+        "dbName": "request_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "expiresAt",
+        "type": "DateTime",
+        "dbName": "expires_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "issuedAt",
+        "type": "DateTime",
+        "dbName": "issued_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "usedAt",
+        "type": "DateTime",
+        "dbName": "used_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "revokedAt",
+        "type": "DateTime",
+        "dbName": "revoked_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "adminRoleId",
+        "type": "String",
+        "dbName": "admin_role_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "adminRole",
+        "type": "AdminRole",
+        "dbName": "adminRole",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "adminRoleId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "request",
+        "type": "AdminAccessRequest",
+        "dbName": "request",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "requestId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "AdminRole",
+    "dbName": "admin_roles",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "dbName": "id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "code",
+        "type": "String",
+        "dbName": "code",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "dbName": "name",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "dbName": "description",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "active",
+        "type": "Boolean",
+        "dbName": "active",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "created_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "permissions",
+        "type": "AdminRolePermission",
+        "dbName": "permissions",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "users",
+        "type": "User",
+        "dbName": "users",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      },
+      {
+        "name": "invites",
+        "type": "AdminInvite",
+        "dbName": "invites",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "AdminPermission",
+    "dbName": "admin_permissions",
+    "fields": [
+      {
+        "name": "code",
+        "type": "String",
+        "dbName": "code",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "roles",
+        "type": "AdminRolePermission",
+        "dbName": "roles",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "AdminRolePermission",
+    "dbName": "admin_role_permissions",
+    "fields": [
+      {
+        "name": "roleId",
+        "type": "String",
+        "dbName": "role_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "permissionCode",
+        "type": "String",
+        "dbName": "permission_code",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "role",
+        "type": "AdminRole",
+        "dbName": "role",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "roleId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "permission",
+        "type": "AdminPermission",
+        "dbName": "permission",
+        "relationToFields": [
+          "code"
+        ],
+        "relationFromFields": [
+          "permissionCode"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "PasswordReset",
+    "dbName": "password_resets",
+    "fields": [
+      {
+        "name": "tokenHash",
+        "type": "String",
+        "dbName": "token_hash",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "userId",
+        "type": "String",
+        "dbName": "user_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "expiresAt",
+        "type": "DateTime",
+        "dbName": "expires_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "user",
+        "type": "User",
+        "dbName": "user",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "userId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "UserBillingContact",
+    "dbName": "user_billing_contacts",
+    "fields": [
+      {
+        "name": "userId",
+        "type": "String",
+        "dbName": "user_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "email",
+        "type": "String",
+        "dbName": "email",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "user",
+        "type": "User",
+        "dbName": "user",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "userId"
+        ],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "SupportCategory",
+    "dbName": "support_categories",
+    "fields": [
+      {
+        "name": "code",
+        "type": "String",
+        "dbName": "code",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "dbName": "name",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "tickets",
+        "type": "SupportTicket",
+        "dbName": "tickets",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "SupportStatus",
+    "dbName": "support_statuses",
+    "fields": [
+      {
+        "name": "code",
+        "type": "String",
+        "dbName": "code",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "dbName": "name",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "tickets",
+        "type": "SupportTicket",
+        "dbName": "tickets",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "SupportTicket",
+    "dbName": "support_tickets",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Int",
+        "dbName": "id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "clientId",
+        "type": "String",
+        "dbName": "client_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "guildId",
+        "type": "String",
+        "dbName": "guild_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "assigneeId",
+        "type": "String",
+        "dbName": "assignee_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "categoryCode",
+        "type": "String",
+        "dbName": "category_code",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "statusCode",
+        "type": "String",
+        "dbName": "status_code",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "subject",
+        "type": "String",
+        "dbName": "subject",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "version",
+        "type": "Int",
+        "dbName": "version",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "created_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "updatedAt",
+        "type": "DateTime",
+        "dbName": "updated_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "resolvedAt",
+        "type": "DateTime",
+        "dbName": "resolved_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "client",
+        "type": "User",
+        "dbName": "client",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "clientId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "guild",
+        "type": "Guild",
+        "dbName": "guild",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "guildId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "assignee",
+        "type": "User",
+        "dbName": "assignee",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "assigneeId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "category",
+        "type": "SupportCategory",
+        "dbName": "category",
+        "relationToFields": [
+          "code"
+        ],
+        "relationFromFields": [
+          "categoryCode"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "status",
+        "type": "SupportStatus",
+        "dbName": "status",
+        "relationToFields": [
+          "code"
+        ],
+        "relationFromFields": [
+          "statusCode"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "messages",
+        "type": "SupportMessage",
+        "dbName": "messages",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "object"
+      }
+    ]
+  },
+  {
+    "name": "SupportMessage",
+    "dbName": "support_messages",
+    "fields": [
+      {
+        "name": "id",
+        "type": "Int",
+        "dbName": "id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "ticketId",
+        "type": "Int",
+        "dbName": "ticket_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "authorId",
+        "type": "String",
+        "dbName": "author_id",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "kind",
+        "type": "SupportMessageKind",
+        "dbName": "kind",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "body",
+        "type": "String",
+        "dbName": "body",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "createdAt",
+        "type": "DateTime",
+        "dbName": "created_at",
+        "relationToFields": [],
+        "relationFromFields": [],
+        "kind": "scalar"
+      },
+      {
+        "name": "ticket",
+        "type": "SupportTicket",
+        "dbName": "ticket",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "ticketId"
+        ],
+        "kind": "object"
+      },
+      {
+        "name": "author",
+        "type": "User",
+        "dbName": "author",
+        "relationToFields": [
+          "id"
+        ],
+        "relationFromFields": [
+          "authorId"
+        ],
+        "kind": "object"
+      }
+    ]
+  }
+]

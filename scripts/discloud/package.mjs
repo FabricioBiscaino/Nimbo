@@ -24,6 +24,7 @@ const files = [
   ".env.example",
   "hosting/discloud/service.mjs",
   "hosting/discloud/migrations.json",
+
 ];
 const roots = ["dist", "web/dist", "assets", "prisma", "scripts"];
 export function bundle(root, receipt) {
@@ -66,6 +67,8 @@ export function bundle(root, receipt) {
     "hosting/discloud/dependencies.lock.json",
     readFileSync(join(root, "package-lock.json")),
   ]);
+  const mysqlInventory = join(root, "hosting/discloud/mysql-migrations.json");
+  if (existsSync(mysqlInventory)) entries.push(["hosting/discloud/mysql-migrations.json", readFileSync(mysqlInventory)]);
   if (receipt)
     entries.push([
       "hosting/discloud/deployment.json",

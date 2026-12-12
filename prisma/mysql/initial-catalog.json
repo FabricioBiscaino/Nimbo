@@ -1,0 +1,408 @@
+{
+  "features": [
+    {
+      "code": "CUSTOM_PREFIX",
+      "name": "Prefixo personalizado",
+      "description": "Abrir o comando ajuda com um prefixo configurável por servidor."
+    },
+    {
+      "code": "ACTIVITY_EXPORT",
+      "name": "Exportação de histórico",
+      "description": "Baixar até 1.000 eventos do servidor em um arquivo JSON."
+    }
+  ],
+  "plans": [
+    {
+      "id": "nimbo-free",
+      "code": "FREE",
+      "name": "Free",
+      "description": "O essencial para conectar e configurar sua comunidade.",
+      "active": 1,
+      "created_at": "2026-12-12 17:00:59"
+    },
+    {
+      "id": "nimbo-premium",
+      "code": "PREMIUM",
+      "name": "Premium",
+      "description": "Todos os recursos atuais e exportação do histórico por servidor.",
+      "active": 1,
+      "created_at": "2026-12-12 17:00:59"
+    }
+  ],
+  "plan_prices": [
+    {
+      "id": "nimbo-premium-test-price",
+      "plan_id": "nimbo-premium",
+      "amount_cents": 1,
+      "every_months": 1,
+      "created_at": "2026-12-12 17:00:59"
+    }
+  ],
+  "plan_features": [
+    {
+      "plan_id": "nimbo-free",
+      "feature_code": "CUSTOM_PREFIX"
+    },
+    {
+      "plan_id": "nimbo-premium",
+      "feature_code": "CUSTOM_PREFIX"
+    },
+    {
+      "plan_id": "nimbo-premium",
+      "feature_code": "ACTIVITY_EXPORT"
+    }
+  ],
+  "admin_roles": [
+    {
+      "id": "gerencia",
+      "code": "GERENCIA",
+      "name": "Gerência",
+      "description": "Gestão operacional de clientes, servidores, planos e atividades; consulta da equipe e de atualizações.",
+      "active": 1,
+      "created_at": "2026-12-12 17:00:59"
+    },
+    {
+      "id": "suporte",
+      "code": "SUPORTE",
+      "name": "Suporte",
+      "description": "Consulta de clientes e servidores, edição de contatos e anotações.",
+      "active": 1,
+      "created_at": "2026-12-12 17:00:59"
+    },
+    {
+      "id": "financeiro",
+      "code": "FINANCEIRO",
+      "name": "Financeiro",
+      "description": "Gestão de planos, assinaturas e cobranças.",
+      "active": 1,
+      "created_at": "2026-12-12 17:00:59"
+    },
+    {
+      "id": "auditor",
+      "code": "AUDITOR",
+      "name": "Auditor",
+      "description": "Consulta das atividades do portal.",
+      "active": 1,
+      "created_at": "2026-12-12 17:00:59"
+    },
+    {
+      "id": "administrador",
+      "code": "ADMINISTRADOR",
+      "name": "Administrador",
+      "description": "Controle completo do Nimbo, da equipe, dos cargos e das atualizações.",
+      "active": 1,
+      "created_at": "2026-12-12 17:00:59"
+    }
+  ],
+  "admin_permissions": [
+    {
+      "code": "SERVERS_VIEW"
+    },
+    {
+      "code": "CLIENTS_VIEW"
+    },
+    {
+      "code": "CLIENTS_CREATE"
+    },
+    {
+      "code": "CLIENTS_EDIT"
+    },
+    {
+      "code": "CLIENTS_ACCESS"
+    },
+    {
+      "code": "BILLING_VIEW"
+    },
+    {
+      "code": "PLANS_CREATE"
+    },
+    {
+      "code": "PLANS_EDIT"
+    },
+    {
+      "code": "SUBSCRIPTIONS_SYNC"
+    },
+    {
+      "code": "SUBSCRIPTIONS_CANCEL"
+    },
+    {
+      "code": "ACTIVITY_VIEW"
+    },
+    {
+      "code": "ACTIVITY_EXPORT"
+    },
+    {
+      "code": "UPDATES_VIEW"
+    },
+    {
+      "code": "UPDATES_APPLY"
+    },
+    {
+      "code": "TEAM_VIEW"
+    },
+    {
+      "code": "TEAM_MANAGE"
+    },
+    {
+      "code": "ROLES_MANAGE"
+    },
+    {
+      "code": "SUPPORT_VIEW"
+    },
+    {
+      "code": "SUPPORT_REPLY"
+    },
+    {
+      "code": "SUPPORT_ASSIGN"
+    },
+    {
+      "code": "PREMIUM_RECOVER"
+    }
+  ],
+  "admin_role_permissions": [
+    {
+      "role_id": "suporte",
+      "permission_code": "SERVERS_VIEW"
+    },
+    {
+      "role_id": "suporte",
+      "permission_code": "CLIENTS_VIEW"
+    },
+    {
+      "role_id": "suporte",
+      "permission_code": "CLIENTS_EDIT"
+    },
+    {
+      "role_id": "financeiro",
+      "permission_code": "SERVERS_VIEW"
+    },
+    {
+      "role_id": "financeiro",
+      "permission_code": "BILLING_VIEW"
+    },
+    {
+      "role_id": "financeiro",
+      "permission_code": "PLANS_CREATE"
+    },
+    {
+      "role_id": "financeiro",
+      "permission_code": "PLANS_EDIT"
+    },
+    {
+      "role_id": "financeiro",
+      "permission_code": "SUBSCRIPTIONS_SYNC"
+    },
+    {
+      "role_id": "financeiro",
+      "permission_code": "SUBSCRIPTIONS_CANCEL"
+    },
+    {
+      "role_id": "auditor",
+      "permission_code": "ACTIVITY_VIEW"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "SERVERS_VIEW"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "CLIENTS_VIEW"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "CLIENTS_CREATE"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "CLIENTS_EDIT"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "CLIENTS_ACCESS"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "BILLING_VIEW"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "PLANS_CREATE"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "PLANS_EDIT"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "SUBSCRIPTIONS_SYNC"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "SUBSCRIPTIONS_CANCEL"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "ACTIVITY_VIEW"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "ACTIVITY_EXPORT"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "UPDATES_VIEW"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "UPDATES_APPLY"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "TEAM_VIEW"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "TEAM_MANAGE"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "ROLES_MANAGE"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "SERVERS_VIEW"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "CLIENTS_VIEW"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "CLIENTS_CREATE"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "CLIENTS_EDIT"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "CLIENTS_ACCESS"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "BILLING_VIEW"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "PLANS_CREATE"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "PLANS_EDIT"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "SUBSCRIPTIONS_SYNC"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "SUBSCRIPTIONS_CANCEL"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "ACTIVITY_VIEW"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "ACTIVITY_EXPORT"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "UPDATES_VIEW"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "TEAM_VIEW"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "SUPPORT_VIEW"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "SUPPORT_VIEW"
+    },
+    {
+      "role_id": "suporte",
+      "permission_code": "SUPPORT_VIEW"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "SUPPORT_REPLY"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "SUPPORT_REPLY"
+    },
+    {
+      "role_id": "suporte",
+      "permission_code": "SUPPORT_REPLY"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "SUPPORT_ASSIGN"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "SUPPORT_ASSIGN"
+    },
+    {
+      "role_id": "administrador",
+      "permission_code": "PREMIUM_RECOVER"
+    },
+    {
+      "role_id": "gerencia",
+      "permission_code": "PREMIUM_RECOVER"
+    },
+    {
+      "role_id": "suporte",
+      "permission_code": "PREMIUM_RECOVER"
+    }
+  ],
+  "support_categories": [
+    {
+      "code": "TECHNICAL",
+      "name": "Problema técnico"
+    },
+    {
+      "code": "BILLING",
+      "name": "Pagamento e assinatura"
+    },
+    {
+      "code": "QUESTION",
+      "name": "Dúvida"
+    },
+    {
+      "code": "OTHER",
+      "name": "Outro assunto"
+    }
+  ],
+  "support_statuses": [
+    {
+      "code": "OPEN",
+      "name": "Aberto"
+    },
+    {
+      "code": "IN_PROGRESS",
+      "name": "Em atendimento"
+    },
+    {
+      "code": "WAITING_CUSTOMER",
+      "name": "Aguardando cliente"
+    },
+    {
+      "code": "RESOLVED",
+      "name": "Resolvido"
+    }
+  ]
+}

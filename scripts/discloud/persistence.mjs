@@ -7,6 +7,9 @@ import { inside, readJob, readJson } from "../update-state.mjs";
 const tables = [
   "users",
   "password_credentials",
+  "web_sessions",
+  "oauth_attempts",
+  "password_resets",
   "discord_accounts",
   "client_profiles",
   "user_billing_contacts",
@@ -62,7 +65,7 @@ export function installation(home, create = false) {
   const file = inside(home, ".nimbo-installation.json");
   if (!existsSync(file) && create) {
     const db = inside(home, "data/nimbo.db");
-    if (!existsSync(db))
+    if (!process.env.DATABASE_URL?.startsWith("mysql:") && !existsSync(db))
       throw new Error(
         "Banco existente necessário para identificar a instalação.",
       );
@@ -167,7 +170,7 @@ export function assertReceipt(root, home, version) {
       "Histórico ou backup da publicação ausente. Banco preservado.",
     );
   const file = inside(home, "data/nimbo.db");
-  if (!existsSync(file))
+  if (!process.env.DATABASE_URL?.startsWith("mysql:") && !existsSync(file))
     throw new Error(
       "Banco persistente ausente. A atualização não pode criar outro banco.",
     );

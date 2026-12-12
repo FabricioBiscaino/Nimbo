@@ -26,8 +26,8 @@ function tree(directory) {
       return [name, stat.isDirectory() ? tree(file) : digest(file)];
     });
 }
-export function migrationInventory(root) {
-  const directory = inside(root, "prisma/migrations");
+export function migrationInventory(root, path = "prisma/migrations") {
+  const directory = inside(root, path);
   const result = {};
   for (const name of readdirSync(directory).sort()) {
     const file = inside(root, directory, name),
@@ -49,13 +49,23 @@ export function writeMigrationInventory(root) {
     inside(root, "hosting/discloud/migrations.json"),
     migrationInventory(root),
   );
+  if (existsSync(inside(root, "prisma/mysql/migrations")))
+    writeJson(
+      inside(root, "hosting/discloud/mysql-migrations.json"),
+      migrationInventory(root, "prisma/mysql/migrations"),
+    );
 }
-export function reconcileMigrations(root, move = renameSync) {
-  const expected = readJson(inside(root, "hosting/discloud/migrations.json"));
+export function reconcileMigrations(
+  root,
+  move = renameSync,
+  path = "prisma/migrations",
+  inventory = "hosting/discloud/migrations.json",
+) {
+  const expected = readJson(inside(root, inventory));
   if (!expected) return; // Instalações anteriores recebem o inventário no primeiro pacote.
   if (!Object.keys(expected).length)
     throw new Error("Inventário de migrações vazio.");
-  const directory = inside(root, "prisma/migrations");
+  const directory = inside(root, path);
   for (const [name, hash] of Object.entries(expected)) {
     if (!valid(name) || !/^[a-f0-9]{64}$/.test(hash))
       throw new Error("Inventário de migrações inválido.");

@@ -16,7 +16,9 @@ const path = resolve(process.env.NIMBO_DATA_DIR || "/home/discloud/nimbo");
 mkdirSync(path, { recursive: true, mode: 0o700 });
 const home = realpathSync(path);
 mkdirSync(inside(home, "data"), { recursive: true, mode: 0o700 });
-const url = `file:${inside(home, "data", "nimbo.db").replaceAll("\\", "/")}`;
+const url = process.env.DATABASE_URL?.startsWith("mysql:")
+  ? process.env.DATABASE_URL
+  : `file:${inside(home, "data", "nimbo.db").replaceAll("\\", "/")}`;
 if (process.env.DATABASE_URL && process.env.DATABASE_URL !== url)
   throw new Error("DATABASE_URL não corresponde ao volume desta hospedagem.");
 process.env.DATABASE_URL = url;

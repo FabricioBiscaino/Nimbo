@@ -57,3 +57,43 @@ npm.cmd run package:discloud
 Os testes incluem cópia seguida de reinício, renovação de timestamps em rollback, assinatura dos dados, volume ausente, dependências interrompidas, rejeição do provedor e recuperação antes de reabrir o portal. Testes reais na hospedagem usam uma aplicação separada e registros fictícios.
 
 Referências: [Dockerfile, permissões e volume da Discloud](https://docs.discloud.com/configurations/dockerfile), [rotas oficiais de aplicações](https://github.com/discloud/discloud.app/blob/main/packages/api-types/rest/v2/routes/App.ts).
+
+## Preparação de MySQL na Discloud
+
+O suporte usa MySQL 8.4, Prisma 7 e o driver `@prisma/adapter-mariadb`. O pacote contém os dois clientes. `DATABASE_URL=file:...` seleciona SQLite e `DATABASE_URL=mysql://...` seleciona MySQL e suas migrações em `prisma/mysql/migrations`. A URL privada deve ser fornecida pelas variáveis protegidas da hospedagem, sem parâmetros. Preserve também a chave de criptografia, a identidade persistente e todas as variáveis de autenticação da instalação.
+
+Na Discloud, MySQL exige Diamond, pelo menos 512 MB adicionais dentro da cota de RAM, VLAN habilitada e o mesmo cluster da aplicação. Confirme a versão disponível no painel. Use uma base exclusiva do Nimbo e um usuário próprio. O supervisor precisa de permissões DDL para aplicar e reverter migrações dentro dessa base. O banco permanece acessível pela rede privada. Consulte a [documentação de bancos da Discloud](https://docs.discloud.com/platform-features/databases).
+
+### Homologação antes da troca
+
+1. Execute `npm.cmd ci`, `npm.cmd run check` e `npm.cmd run build`.
+2. Crie uma base MySQL exclusiva de laboratório, com nome começando em `nimbo_test` ou `nimbo_lab`. Defina `NIMBO_TEST_MYSQL_URL` no ambiente de teste e execute `npm.cmd run test:mysql`. Esse teste recusa uma base com usuários existentes, usa registros fictícios nas 30 tabelas e mantém as bases de teste para inspeção. Cada execução precisa de uma base nova.
+3. O teste confere a ida SQLite → MySQL, datas com milissegundos, Unicode, textos longos, hashes e todas as relações. Provoca falha antes do commit e no controlador de atualização após DDL e alteração de dados, confere a restauração e testa o retorno MySQL → SQLite incluindo gravações posteriores à virada.
+4. O portal é exercitado com o banco migrado, incluindo login, cookies HttpOnly, bloqueio de origem externa, isolamento cliente/administração, permissões de Suporte e conta suspensa. O bot e os pagamentos externos usam o ambiente de produção somente após a homologação específica da hospedagem.
+5. Repita a homologação em um aplicativo Discloud separado, com banco e credenciais fictícios. Valide volume, reinício, domínio HTTPS de teste, VLAN e memória. A trava existente de instalação permanece até concluir essa homologação.
+
+### Transferência da instalação existente
+
+Agende uma janela de manutenção. Pare o supervisor e todos os escritores nas duas bases, inclusive conciliação e comandos. Preserve externamente um backup consistente do SQLite, a identidade da instalação e as chaves. Use a API de backup do SQLite ou uma cópia com todas as conexões encerradas.
+
+Prepare uma base MySQL nova usando a versão aprovada e `DATABASE_URL` de destino com `npm.cmd run db:deploy`. Isso cria as tabelas, chaves, índices e o catálogo inicial. Configure, somente no ambiente do terminal de manutenção:
+
+- `NIMBO_TRANSFER_SOURCE` com a URL do snapshot SQLite consistente.
+- `NIMBO_TRANSFER_TARGET` com a URL privada do MySQL.
+- `NIMBO_TRANSFER_RECEIPT` com `/home/discloud/nimbo/work/mysql-transfer.json`.
+
+Execute `npm run db:transfer -- --confirm-stopped`. O transferidor aceita um destino vazio ou com o catálogo inicial intacto, substitui esse catálogo em uma única transação e compara todos os campos de todas as tabelas antes do commit. IDs, hashes, tokens criptografados, sessões, contratos, faturas e preços originais são preservados. Uma falha reverte a transação de dados. Os registros da origem permanecem disponíveis para recuperação. O histórico `_prisma_migrations` permanece específico de cada provedor.
+
+O recibo contém contagens e hash, sem registros privados. Se sua gravação falhar depois do commit, preserve a base importada e investigue o caminho do recibo antes de repetir. O destino populado recusa nova importação. A ferramenta carrega a imagem completa em memória e possui timeout de dez minutos por transação. Dimensione o ambiente de manutenção conforme o volume real antes de executar.
+
+Com o serviço ainda parado, configure `DATABASE_URL` MySQL no painel. Na primeira inicialização, o supervisor exige o recibo, compara o MySQL com o SQLite preservado no volume e vincula a identidade da base à instalação em `.nimbo-mysql.json`. Diferenças, recibo ausente ou atualização pendente impedem a troca. O volume continua necessário para identidade, recibos, pacotes, snapshots e histórico. Remova do ambiente de manutenção as variáveis `NIMBO_TRANSFER_*` após a operação.
+
+### Retorno ao SQLite
+
+Antes de liberar gravações no MySQL, é possível retomar o SQLite original e o código compatível com ele. Depois de liberar gravações, pare novamente todos os escritores e preserve também um backup do MySQL. Prepare um SQLite novo com as migrações da versão compatível, inverta `NIMBO_TRANSFER_SOURCE` e `NIMBO_TRANSFER_TARGET` e execute o mesmo transferidor. Esse retorno inclui os registros criados no MySQL. Valide o resultado antes de apontar a instalação para o novo arquivo. Mantenha os bancos anteriores protegidos para recuperação.
+
+### Atualizações após a troca
+
+O controlador utiliza `database.mysql.json`, que contém DDL, dados e histórico de migrações, com checksum. Antes da ativação, uma falha restaura o esquema e os registros e confere as chaves estrangeiras, mantendo a manutenção se a recuperação falhar. DDL MySQL possui commits implícitos. Uma interrupção durante a restauração exige recuperação com todos os escritores parados e o snapshot preservado. Depois da ativação, o controlador preserva as gravações e mantém a política de não restaurar automaticamente um snapshot antigo.
+
+Os snapshots contêm credenciais com hash e tokens criptografados e exigem a mesma proteção dos bancos. Guarde uma cópia externa protegida. Releases sem esquema MySQL são recusadas antes da parada do aplicativo.

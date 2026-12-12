@@ -1,0 +1,423 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../../src/generated/mysql"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum CommandMode {
+  SLASH
+  PREFIX
+  BOTH
+}
+
+enum UserRole {
+  ADMIN
+  CLIENT
+}
+
+model Guild {
+  id                String                @id @db.VarChar(191)
+  createdAt         DateTime              @default(now())
+  commandSettings   GuildCommandSettings?
+  assignments       GuildAssignment[]
+  auditEvents       AuditEvent[]
+  subscriptions     Subscription[]
+  subscriptionLease SubscriptionLease?
+  profile           GuildProfile?
+  supportTickets    SupportTicket[]
+
+  @@map("guilds")
+}
+
+model User {
+  id               String               @id @default(cuid()) @db.VarChar(191)
+  name             String @db.VarChar(191)
+  email            String?              @unique @db.VarChar(191)
+  role             UserRole             @default(CLIENT)
+  active           Boolean              @default(true)
+  createdAt        DateTime             @default(now()) @map("created_at")
+  credential       PasswordCredential?
+  sessions         WebSession[]
+  assignments      GuildAssignment[]
+  auditEvents      AuditEvent[]
+  subscriptions    Subscription[]
+  discordAccount   DiscordAccount?
+  reviewedRequests AdminAccessRequest[]
+  passwordReset    PasswordReset?
+  billingContact   UserBillingContact?
+  clientProfile    ClientProfile?
+  removedAt        DateTime?            @map("removed_at")
+  adminRoleId      String?              @map("admin_role_id") @db.VarChar(191)
+  adminRole        AdminRole?           @relation(fields: [adminRoleId], references: [id], onDelete: Restrict)
+  supportRequests  SupportTicket[]       @relation("SupportClient")
+  supportAssigned  SupportTicket[]       @relation("SupportAssignee")
+  supportMessages  SupportMessage[]
+
+  @@index([adminRoleId])
+  @@map("users")
+}
+
+model PasswordCredential {
+  userId       String @id @map("user_id") @db.VarChar(191)
+  passwordHash String @map("password_hash") @db.VarChar(191)
+  user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("password_credentials")
+}
+
+model WebSession {
+  tokenHash     String         @id @map("token_hash") @db.VarChar(191)
+  userId        String         @map("user_id") @db.VarChar(191)
+  createdAt     DateTime       @default(now()) @map("created_at")
+  expiresAt     DateTime       @map("expires_at")
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  oauthAttempts OAuthAttempt[]
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("web_sessions")
+}
+
+model GuildAssignment {
+  guildId   String   @map("guild_id") @db.VarChar(191)
+  userId    String   @map("user_id") @db.VarChar(191)
+  createdAt DateTime @default(now()) @map("created_at")
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([guildId, userId])
+  @@index([userId])
+  @@map("guild_assignments")
+}
+
+model AuditEvent {
+  id        String   @id @default(cuid()) @db.VarChar(191)
+  userId    String?  @map("user_id") @db.VarChar(191)
+  guildId   String?  @map("guild_id") @db.VarChar(191)
+  action    String @db.VarChar(191)
+  detail    String @db.LongText
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  guild     Guild?   @relation(fields: [guildId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([guildId])
+  @@index([userId])
+  @@map("audit_events")
+}
+
+model GuildCommandSettings {
+  guildId   String      @id @map("guild_id") @db.VarChar(191)
+  mode      CommandMode @default(SLASH)
+  prefix    String      @default("!") @db.VarChar(191)
+  updatedAt DateTime    @updatedAt @map("updated_at")
+  guild     Guild       @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@map("guild_command_settings")
+}
+
+model Feature {
+  code        String        @id @db.VarChar(191)
+  name        String @db.VarChar(191)
+  description String @db.LongText
+  plans       PlanFeature[]
+
+  @@map("features")
+}
+
+model Plan {
+  id          String        @id @default(cuid()) @db.VarChar(191)
+  code        String        @unique @db.VarChar(191)
+  name        String @db.VarChar(191)
+  description String @db.LongText
+  active      Boolean       @default(true)
+  createdAt   DateTime      @default(now()) @map("created_at")
+  features    PlanFeature[]
+  prices      PlanPrice[]
+
+  @@map("plans")
+}
+
+model PlanFeature {
+  planId      String  @map("plan_id") @db.VarChar(191)
+  featureCode String  @map("feature_code") @db.VarChar(191)
+  plan        Plan    @relation(fields: [planId], references: [id], onDelete: Cascade)
+  feature     Feature @relation(fields: [featureCode], references: [code], onDelete: Restrict)
+
+  @@id([planId, featureCode])
+  @@index([featureCode])
+  @@map("plan_features")
+}
+
+model PlanPrice {
+  id            String         @id @default(cuid()) @db.VarChar(191)
+  planId        String         @map("plan_id") @db.VarChar(191)
+  amountCents   Int            @map("amount_cents")
+  everyMonths   Int            @map("every_months")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  plan          Plan           @relation(fields: [planId], references: [id], onDelete: Restrict)
+  subscriptions Subscription[]
+
+  @@index([planId, createdAt])
+  @@map("plan_prices")
+}
+
+enum SubscriptionStatus {
+  CREATING
+  PENDING
+  AUTHORIZED
+  PAUSED
+  CANCELLED
+  FAILED
+}
+
+model Subscription {
+  id                String             @id @default(cuid()) @db.VarChar(191)
+  guildId           String             @map("guild_id") @db.VarChar(191)
+  userId            String             @map("user_id") @db.VarChar(191)
+  priceId           String             @map("price_id") @db.VarChar(191)
+  providerId        String?            @unique @map("provider_id") @db.VarChar(191)
+  checkoutUrl       String?            @map("checkout_url") @db.LongText
+  status            SubscriptionStatus @default(CREATING)
+  providerUpdatedAt DateTime?          @map("provider_updated_at")
+  lastSyncedAt      DateTime?          @map("last_synced_at")
+  createdAt         DateTime           @default(now()) @map("created_at")
+  guild             Guild              @relation(fields: [guildId], references: [id], onDelete: Restrict)
+  user              User               @relation(fields: [userId], references: [id], onDelete: Restrict)
+  price             PlanPrice          @relation(fields: [priceId], references: [id], onDelete: Restrict)
+  invoices          BillingInvoice[]
+  lease             SubscriptionLease?
+
+  @@index([guildId, createdAt])
+  @@index([userId])
+  @@index([priceId])
+  @@index([lastSyncedAt])
+  @@map("subscriptions")
+}
+
+// Reserva atômica por servidor. O histórico de assinaturas permanece separado.
+model SubscriptionLease {
+  guildId        String        @id @map("guild_id") @db.VarChar(191)
+  subscriptionId String?       @unique @map("subscription_id") @db.VarChar(191)
+  guild          Guild         @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: Restrict)
+
+  @@map("subscription_leases")
+}
+
+model BillingInvoice {
+  id                String       @id @db.VarChar(191) // Identificador da fatura autorizada do Mercado Pago.
+  subscriptionId    String       @map("subscription_id") @db.VarChar(191)
+  paymentId         String?      @unique @map("payment_id") @db.VarChar(191)
+  status            String @db.VarChar(191)
+  dueAt             DateTime     @map("due_at")
+  providerUpdatedAt DateTime     @map("provider_updated_at")
+  subscription      Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Restrict)
+
+  @@index([subscriptionId, dueAt])
+  @@map("billing_invoices")
+}
+
+model BillingWebhook {
+  key         String   @id @db.VarChar(191)
+  topic       String @db.VarChar(191)
+  resourceId  String   @map("resource_id") @db.VarChar(191)
+  processedAt DateTime @default(now()) @map("processed_at")
+
+  @@map("billing_webhooks")
+}
+
+model DiscordAccount {
+  userId       String   @id @map("user_id") @db.VarChar(191)
+  discordId    String   @unique @map("discord_id") @db.VarChar(191)
+  username     String? @db.VarChar(191)
+  accessToken  String   @map("access_token") @db.LongText
+  refreshToken String   @map("refresh_token") @db.LongText
+  expiresAt    DateTime @map("expires_at")
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("discord_accounts")
+}
+
+model ClientProfile {
+  userId  String  @id @map("user_id") @db.VarChar(191)
+  company String? @db.VarChar(191)
+  phone   String? @db.VarChar(191)
+  notes   String? @db.LongText
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("client_profiles")
+}
+
+model GuildProfile {
+  guildId        String   @id @map("guild_id") @db.VarChar(191)
+  name           String @db.VarChar(191)
+  iconUrl        String?  @map("icon_url") @db.LongText
+  members        Int?
+  ownerDiscordId String?  @map("owner_discord_id") @db.VarChar(191)
+  observedAt     DateTime @updatedAt @map("observed_at")
+  guild          Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([ownerDiscordId])
+  @@map("guild_profiles")
+}
+
+model OAuthAttempt {
+  stateHash   String      @id @map("state_hash") @db.VarChar(191)
+  browserHash String      @map("browser_hash") @db.VarChar(191)
+  verifier    String @db.VarChar(191)
+  action      String @db.VarChar(191)
+  guildId     String?     @map("guild_id") @db.VarChar(191)
+  sessionHash String?     @map("session_hash") @db.VarChar(191)
+  expiresAt   DateTime    @map("expires_at")
+  session     WebSession? @relation(fields: [sessionHash], references: [tokenHash], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@index([sessionHash])
+  @@map("oauth_attempts")
+}
+
+model AdminAccessRequest {
+  id           String       @id @default(cuid()) @db.VarChar(191)
+  name         String @db.VarChar(191)
+  email        String       @unique @db.VarChar(191)
+  status       String       @default("PENDING") @db.VarChar(191)
+  reviewedById String?      @map("reviewed_by_id") @db.VarChar(191)
+  createdAt    DateTime     @default(now()) @map("created_at")
+  reviewedAt   DateTime?    @map("reviewed_at")
+  reviewedBy   User?        @relation(fields: [reviewedById], references: [id], onDelete: SetNull)
+  invite       AdminInvite?
+
+  @@index([reviewedById])
+  @@map("admin_access_requests")
+}
+
+model AdminInvite {
+  tokenHash String             @id @map("token_hash") @db.VarChar(191)
+  requestId String             @unique @map("request_id") @db.VarChar(191)
+  expiresAt DateTime           @map("expires_at")
+  issuedAt  DateTime?          @map("issued_at")
+  usedAt    DateTime?          @map("used_at")
+  revokedAt DateTime?          @map("revoked_at")
+  adminRoleId String?          @map("admin_role_id") @db.VarChar(191)
+  adminRole AdminRole?         @relation(fields: [adminRoleId], references: [id], onDelete: Restrict)
+  request   AdminAccessRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([adminRoleId])
+  @@map("admin_invites")
+}
+
+model AdminRole {
+  id String @id @default(cuid()) @db.VarChar(191)
+  code String? @unique @db.VarChar(191)
+  name String @unique @db.VarChar(191)
+  description String @db.LongText
+  active Boolean @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  permissions AdminRolePermission[]
+  users User[]
+  invites AdminInvite[]
+
+  @@map("admin_roles")
+}
+model AdminPermission {
+  code String @id @db.VarChar(191)
+  roles AdminRolePermission[]
+
+  @@map("admin_permissions")
+}
+model AdminRolePermission {
+  roleId String @map("role_id") @db.VarChar(191)
+  permissionCode String @map("permission_code") @db.VarChar(191)
+  role AdminRole @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission AdminPermission @relation(fields: [permissionCode], references: [code], onDelete: Restrict)
+
+  @@id([roleId, permissionCode])
+  @@index([permissionCode])
+  @@map("admin_role_permissions")
+}
+
+model PasswordReset {
+  tokenHash String   @id @map("token_hash") @db.VarChar(191)
+  userId    String   @unique @map("user_id") @db.VarChar(191)
+  expiresAt DateTime @map("expires_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("password_resets")
+}
+
+model UserBillingContact {
+  userId String @id @map("user_id") @db.VarChar(191)
+  email  String @db.VarChar(191)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_billing_contacts")
+}
+
+model SupportCategory {
+  code    String          @id @db.VarChar(191)
+  name    String @db.VarChar(191)
+  tickets SupportTicket[]
+
+  @@map("support_categories")
+}
+
+model SupportStatus {
+  code    String          @id @db.VarChar(191)
+  name    String @db.VarChar(191)
+  tickets SupportTicket[]
+
+  @@map("support_statuses")
+}
+
+model SupportTicket {
+  id           Int             @id @default(autoincrement())
+  clientId     String          @map("client_id") @db.VarChar(191)
+  guildId      String?         @map("guild_id") @db.VarChar(191)
+  assigneeId   String?         @map("assignee_id") @db.VarChar(191)
+  categoryCode String          @map("category_code") @db.VarChar(191)
+  statusCode   String          @default("OPEN") @map("status_code") @db.VarChar(191)
+  subject      String @db.VarChar(191)
+  version      Int             @default(1)
+  createdAt    DateTime        @default(now()) @map("created_at")
+  updatedAt    DateTime        @updatedAt @map("updated_at")
+  resolvedAt   DateTime?       @map("resolved_at")
+  client       User            @relation("SupportClient", fields: [clientId], references: [id], onDelete: Restrict)
+  guild        Guild?          @relation(fields: [guildId], references: [id], onDelete: SetNull)
+  assignee     User?           @relation("SupportAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  category     SupportCategory @relation(fields: [categoryCode], references: [code], onDelete: Restrict)
+  status       SupportStatus   @relation(fields: [statusCode], references: [code], onDelete: Restrict)
+  messages     SupportMessage[]
+
+  @@index([clientId, updatedAt])
+  @@index([assigneeId, statusCode])
+  @@index([guildId])
+  @@index([categoryCode])
+  @@index([statusCode, updatedAt])
+  @@map("support_tickets")
+}
+
+enum SupportMessageKind {
+  PUBLIC
+  INTERNAL
+}
+
+model SupportMessage {
+  id        Int                @id @default(autoincrement())
+  ticketId  Int                @map("ticket_id")
+  authorId  String             @map("author_id") @db.VarChar(191)
+  kind      SupportMessageKind @default(PUBLIC)
+  body      String @db.LongText
+  createdAt DateTime           @default(now()) @map("created_at")
+  ticket    SupportTicket      @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  author    User               @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  @@index([ticketId, id])
+  @@index([authorId])
+  @@map("support_messages")
+}

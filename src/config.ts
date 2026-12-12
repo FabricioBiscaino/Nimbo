@@ -8,9 +8,32 @@ export interface BotConfig {
   prefixCommandsEnabled: boolean;
 }
 
-export function databaseUrl(value = process.env.DATABASE_URL ?? "file:./data/nimbo.db"): string {
+export function databaseUrl(
+  value = process.env.DATABASE_URL ?? "file:./data/nimbo.db",
+): string {
+  if (value.startsWith("mysql:")) {
+    try {
+      const url = new URL(value);
+      if (
+        url.protocol !== "mysql:" ||
+        !url.hostname ||
+        !url.username ||
+        !url.password ||
+        !/^\/[a-zA-Z0-9_]+$/.test(url.pathname) ||
+        url.hash
+      )
+        throw new Error();
+      return value;
+    } catch {
+      throw new Error(
+        "DATABASE_URL MySQL inválida. Informe host, base, usuário e senha.",
+      );
+    }
+  }
   if (!value.startsWith("file:") || value.length === 5) {
-    throw new Error("DATABASE_URL deve apontar para um arquivo SQLite com o prefixo file:.");
+    throw new Error(
+      "DATABASE_URL deve apontar para um arquivo SQLite com o prefixo file:.",
+    );
   }
 
   const path = resolve(value.slice(5));
