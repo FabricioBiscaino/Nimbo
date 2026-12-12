@@ -6,6 +6,7 @@ import { HttpError } from "./auth.js";
 import { requireAdministrator } from "./authorization.js";
 import {
   connectionUrl,
+  mysqlConnectionOptions,
   savedConnection,
   saveConnection,
 } from "../../scripts/database-configuration.mjs";
@@ -15,13 +16,8 @@ import { existsSync } from "node:fs";
 export async function testMysqlConnection(url: string) {
   let connection;
   try {
-    const parsed = new URL(url);
     connection = await createConnection({
-      host: parsed.hostname,
-      port: Number(parsed.port || 3306),
-      database: parsed.pathname.slice(1),
-      user: decodeURIComponent(parsed.username),
-      password: decodeURIComponent(parsed.password),
+      ...mysqlConnectionOptions(url),
       connectTimeout: 5000,
       socketTimeout: 5000,
     });
@@ -56,9 +52,7 @@ export class DatabaseConfiguration {
     const saved = savedConnection(this.home, this.encryptionKey);
     const url = saved ? new URL(saved.url) : null;
     return {
-      provider: (process.env.DATABASE_URL || "file:").startsWith(
-        "mysql:",
-      )
+      provider: (process.env.DATABASE_URL || "file:").startsWith("mysql:")
         ? "mysql"
         : "sqlite",
       configured: Boolean(saved),
@@ -70,7 +64,8 @@ export class DatabaseConfiguration {
       passwordSaved: Boolean(saved),
       environmentOverride:
         process.env.NIMBO_DATABASE_SOURCE === "environment" ||
-        (!process.env.NIMBO_DATABASE_SOURCE && Boolean(process.env.DATABASE_URL)),
+        (!process.env.NIMBO_DATABASE_SOURCE &&
+          Boolean(process.env.DATABASE_URL)),
       testedAt: saved?.testedAt ?? null,
     };
   }

@@ -10,6 +10,7 @@ import { createPortalApp } from "../src/portal/app.js";
 import { DatabaseConfiguration } from "../src/portal/database-configuration.js";
 import { newSession, HttpError } from "../src/portal/auth.js";
 import {
+  mysqlConnectionOptions,
   savedConnection,
   activeDatabaseUrl,
   activateConnection,
@@ -18,6 +19,16 @@ import {
 import { writeJson, lockPath } from "../scripts/update-state.mjs";
 
 test("configuração MySQL no portal protege credenciais, acesso, destino e ativação", async () => {
+  assert.equal(
+    mysqlConnectionOptions("mysql://user:password@nimbo.discloud:3306/nimbo")
+      .allowPublicKeyRetrieval,
+    true,
+  );
+  const publicOptions = mysqlConnectionOptions(
+    "mysql://user:password@database.example.com:3306/nimbo",
+  );
+  assert.equal(publicOptions.allowPublicKeyRetrieval, false);
+  assert.deepEqual(publicOptions.ssl, { rejectUnauthorized: true });
   mkdirSync("work", { recursive: true });
   const home = mkdtempSync(resolve("work/database-settings-test-"));
   const url = `file:${join(home, "source.db").replaceAll("\\", "/")}`;

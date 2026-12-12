@@ -109,3 +109,26 @@ export function activeDatabaseUrl(home, env = process.env) {
     savedConnection(home, env.DISCORD_TOKEN_ENCRYPTION_KEY, true)?.url
   );
 }
+export function mysqlConnectionOptions(value) {
+  const url = new URL(value);
+  if (url.protocol !== "mysql:" || url.search || url.hash)
+    throw new Error("Use a URL MySQL privada sem parâmetros.");
+  const host = url.hostname.replace(/^\[|\]$/g, "");
+  const privateHost =
+    host === "localhost" ||
+    host === "::1" ||
+    host.endsWith(".discloud") ||
+    /^(127|10)\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host) ||
+    /^192\.168\.\d{1,3}\.\d{1,3}$/.test(host) ||
+    /^172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}$/.test(host);
+  return {
+    host,
+    port: Number(url.port || 3306),
+    user: decodeURIComponent(url.username),
+    password: decodeURIComponent(url.password),
+    database: url.pathname.slice(1),
+    timezone: "Z",
+    allowPublicKeyRetrieval: privateHost,
+    ...(privateHost ? {} : { ssl: { rejectUnauthorized: true } }),
+  };
+}

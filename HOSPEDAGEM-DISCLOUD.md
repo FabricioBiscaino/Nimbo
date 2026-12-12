@@ -108,3 +108,6 @@ A conexão salva é o destino da migração. Com os escritores parados, forneça
 Uma `DATABASE_URL` explícita nas variáveis da hospedagem prevalece sobre a seleção salva e é indicada no formulário. Para usar a configuração ativada pelo portal, remova essa substituição durante a janela de manutenção. O supervisor continua exigindo correspondência integral entre origem, destino e recibo na primeira inicialização.
 
 No retorno ao SQLite, depois da transferência inversa e com o serviço parado, preserve o arquivo original e posicione o SQLite conferido em `NIMBO_DATA_DIR/data/nimbo.db`. Configure explicitamente `DATABASE_URL` com esse caminho para selecionar o SQLite durante a recuperação. A conexão MySQL salva continua disponível para diagnóstico e planejamento da próxima troca.
+
+
+A autenticação RSA do MySQL 8 está habilitada para loopback e rede privada, incluindo os hosts `.discloud`, para permitir o primeiro acesso com `caching_sha2_password` após reiniciar o banco. Hosts públicos usam TLS com validação do certificado e sem recuperação automática da chave RSA. O teste de conexão, o cliente Prisma e os snapshots compartilham essas opções. Consulte as [opções do conector MariaDB para Node.js](https://mariadb.com/docs/connectors/mariadb-connector-nodejs/node-js-connection-options).

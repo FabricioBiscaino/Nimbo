@@ -19,3 +19,13 @@ export function activeDatabaseUrl(
   home: string,
   env?: NodeJS.ProcessEnv,
 ): string | undefined;
+export function mysqlConnectionOptions(value: string): {
+  host: string;
+  port: number;
+  user: string;
+  password: string;
+  database: string;
+  timezone: string;
+  allowPublicKeyRetrieval: boolean;
+  ssl?: { rejectUnauthorized: true };
+};

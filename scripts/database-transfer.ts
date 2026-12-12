@@ -85,13 +85,31 @@ try {
   if (savedTarget) activateConnection(home, savedTarget.id);
   console.info(JSON.stringify(report));
 } catch (failure) {
-  const code = failure && typeof failure === "object" && "code" in failure ? String(failure.code) : "SEM_CODIGO";
+  const code =
+    failure && typeof failure === "object" && "code" in failure
+      ? String(failure.code)
+      : "SEM_CODIGO";
   const safeCode = /^[A-Z0-9_]{1,40}$/.test(code) ? code : "SEM_CODIGO";
   console.error(`Etapa da falha: ${stage}. Código: ${safeCode}.`);
-  const knownMessages = ["A origem possui tabelas ou colunas fora do modelo.", "Destino contém registros além do catálogo inicial.", "A conferência integral dos dados falhou."];
-  if (failure instanceof Error && knownMessages.some(message => failure.message.startsWith(message))) console.error(failure.message);
+  const knownMessages = [
+    "A origem possui tabelas ou colunas fora do modelo.",
+    "Destino contém registros além do catálogo inicial.",
+    "A conferência integral dos dados falhou.",
+  ];
+  if (
+    failure instanceof Error &&
+    knownMessages.some((message) => failure.message.startsWith(message))
+  )
+    console.error(failure.message);
   if (preparingSchema || stage === "consulta de destino")
-    console.error("Falha ao preparar o esquema MySQL. " + diagnostic(failure, { ...process.env, DATABASE_URL: targetUrl, PASSWORD: decodeURIComponent(new URL(targetUrl).password) }));
+    console.error(
+      "Falha ao preparar o esquema MySQL. " +
+        diagnostic(failure, {
+          ...process.env,
+          DATABASE_URL: targetUrl,
+          PASSWORD: decodeURIComponent(new URL(targetUrl).password),
+        }),
+    );
   console.error(
     committed
       ? "Dados importados e conferidos. O recibo ou a seleção da conexão não foi concluído. Preserve o destino e confira a configuração antes de repetir."

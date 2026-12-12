@@ -1,4 +1,5 @@
 import mariadb from "mariadb";
+import { mysqlConnectionOptions } from "../database-configuration.mjs";
 import { databaseIdentity } from "./mysql-cutover.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -29,26 +30,10 @@ function digest(rows) {
 async function connection(url) {
   // Return DATETIME as strings to preserve milliseconds and avoid timezone conversion.
   return mariadb.createConnection({
-    ...mariadbOptions(url),
+    ...mysqlConnectionOptions(url),
     dateStrings: true,
     timezone: "Z",
   });
-}
-function mariadbOptions(url) {
-  const parsed = new URL(url);
-  if (parsed.protocol !== "mysql:")
-    throw new Error("Conexão MySQL necessária.");
-  if (parsed.search)
-    throw new Error(
-      "Use a URL privada MySQL sem parâmetros no supervisor Discloud.",
-    );
-  return {
-    host: parsed.hostname,
-    port: Number(parsed.port || 3306),
-    user: decodeURIComponent(parsed.username),
-    password: decodeURIComponent(parsed.password),
-    database: parsed.pathname.slice(1),
-  };
 }
 async function capture(db) {
   const tables = await db.query(
