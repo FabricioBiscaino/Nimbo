@@ -27,12 +27,14 @@ Configure juntos `DISCLOUD_APP_ID` e `DISCLOUD_API_TOKEN`, com acesso à própri
 2. Prepara código e eventuais dependências Linux em pasta separada. Uma mudança só no número da versão não reinstala dependências. Se a versão exigir um Node mais recente, a preparação é recusada antes de parar o bot.
 3. Conclui requisições, para o bot e fecha as conexões. Cria um backup consistente do SQLite e registra uma assinatura das contas, servidores, assinaturas e histórico. Nenhum registro privado entra no recibo de publicação: somente nomes de colunas, contagens e hashes.
 4. Guarda os pacotes anterior e novo no volume. Renova os timestamps do ZIP, inclusive em rollback, para que arquivos antigos possam substituir os atuais quando necessário.
-5. Usa `PUT /v2/app/{id}/commit` para copiar os arquivos e `PUT /v2/app/{id}/restart` para ativar o supervisor. Este fluxo usa as rotas documentadas da API e não aciona separadamente o botão Rebuild ou o formulário de Commit do painel da Discloud. O processamento interno do pacote é responsabilidade da hospedagem.
+5. Usa o protocolo oficial `wss://api.discloud.app/v2/ws/app/{id}/commit` para enviar o ZIP em partes e aguardar a confirmação final. Depois usa `PUT /v2/app/{id}/restart` para ativar o supervisor. O token segue apenas no cabeçalho da conexão, sem redirecionamentos. O fluxo não aciona separadamente os botões Rebuild ou Commit do painel. O processamento interno do pacote é responsabilidade da hospedagem.
 6. O novo supervisor exige a mesma identidade persistente e o banco anterior. Aplica as migrações, verifica os registros preservados e a saúde do portal e só então libera o acesso e reconecta o bot.
 7. O pacote inclui o inventário e os hashes das migrações. Arquivos de migrações que sobrarem de uma versão recusada são movidos para uma pasta de preservação, fora do caminho executado pelo Prisma. O retorno usa o esquema já presente no snapshot.
 8. Antes da liberação de gravações, uma falha retoma código, dependências e banco anteriores. Depois da liberação, o banco não é restaurado automaticamente.
 
 O adaptador da nova Release também é atualizado. O pacote gera um pequeno ponto de entrada compatível com imagens antigas que iniciavam `hosting/discloud/service.mjs`.
+
+O transporte padrão é WebSocket: o processamento de uma imagem Docker pode exceder o limite HTTP da Discloud e devolver 524 mesmo após copiar arquivos. O progresso não confirma a publicação; somente o resultado final permite solicitar o reinício. Fechamento sem confirmação ou timeout preserva o backup e a manutenção, sem repetir o envio. A alternativa explícita `NIMBO_DISCLOUD_TRANSPORT=http` usa `PUT /v2/app/{id}/commit`; não há fallback automático entre transportes. Antes de qualquer nova tentativa após resultado incerto, confira o trabalho persistente, os arquivos e o estado real da aplicação.
 
 ## Recuperação e manutenção da imagem
 
@@ -57,6 +59,8 @@ npm.cmd run package:discloud
 Os testes incluem cópia seguida de reinício, renovação de timestamps em rollback, assinatura dos dados, volume ausente, dependências interrompidas, rejeição do provedor e recuperação antes de reabrir o portal. Testes reais na hospedagem usam uma aplicação separada e registros fictícios.
 
 Referências: [Dockerfile, permissões e volume da Discloud](https://docs.discloud.com/configurations/dockerfile), [rotas oficiais de aplicações](https://github.com/discloud/discloud.app/blob/main/packages/api-types/rest/v2/routes/App.ts).
+
+O protocolo de envio em partes e confirmação final está descrito nas [rotas WebSocket oficiais](https://docs.discloud.com/api-and-sdks/api-overview/applications).
 
 ## Preparação de MySQL na Discloud
 

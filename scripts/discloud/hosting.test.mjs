@@ -197,7 +197,7 @@ test("API confirma commit e depois solicita restart nas rotas documentadas", asy
     api = new DiscloudApi("test-app", "test-token", async (url, options) => {
       calls.push({ url, method: options.method, body: options.body });
       return Response.json({ status: "ok" });
-    });
+    }, { transport: "http" });
   await api.deploy(zip([["package.json", Buffer.from("{}")]]));
   assert.deepEqual(
     calls.map((c) => c.url.split("/").at(-1)),
@@ -211,7 +211,7 @@ test("recusa explícita do commit não solicita reinício", async () => {
   const api = new DiscloudApi("test-app", "test-token", async () => {
     calls++;
     return Response.json({ status: "error" }, { status: 401 });
-  });
+  }, { transport: "http" });
   await assert.rejects(
     api.deploy(zip([["a", Buffer.from("x")]])),
     DeployRejected,
@@ -226,7 +226,7 @@ test("erro após o commit é incerto e não autoriza restaurar dados", async () 
       { status: calls === 1 ? "ok" : "error" },
       { status: calls === 1 ? 200 : 403 },
     );
-  });
+  }, { transport: "http" });
   await assert.rejects(
     api.deploy(zip([["a", Buffer.from("x")]])),
     DeployUncertain,
