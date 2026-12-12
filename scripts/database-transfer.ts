@@ -6,6 +6,7 @@ import {
   savedConnection,
   activateConnection,
 } from "./database-configuration.mjs";
+import { diagnostic } from "./discloud/diagnostics.mjs";
 import { databaseIdentity } from "./discloud/mysql-cutover.mjs";
 import { createDatabase } from "../src/database.js";
 import { databaseUrl } from "../src/config.js";
@@ -37,12 +38,14 @@ if (sourceUrl.startsWith("file:") === targetUrl.startsWith("file:"))
 const source = createDatabase(sourceUrl),
   target = createDatabase(targetUrl);
 let committed = false;
+let preparingSchema = false;
 try {
   if (savedTarget) {
     const tables = await target.$queryRawUnsafe<{ total: bigint }[]>(
       "SELECT COUNT(*) AS total FROM information_schema.tables WHERE table_schema=DATABASE()",
     );
-    if (Number(tables[0]?.total) === 0)
+    if (Number(tables[0]?.total) === 0) {
+      preparingSchema = true;
       execFileSync(
         process.execPath,
         [resolve("node_modules/prisma/build/index.js"), "migrate", "deploy"],
@@ -53,6 +56,8 @@ try {
           timeout: 600000,
         },
       );
+      preparingSchema = false;
+    }
   }
   const report = await transferDatabase(
     source,
@@ -75,7 +80,9 @@ try {
     );
   if (savedTarget) activateConnection(home, savedTarget.id);
   console.info(JSON.stringify(report));
-} catch {
+} catch (failure) {
+  if (preparingSchema)
+    console.error("Falha ao preparar o esquema MySQL. " + diagnostic(failure, { ...process.env, DATABASE_URL: targetUrl, PASSWORD: decodeURIComponent(new URL(targetUrl).password) }));
   console.error(
     committed
       ? "Dados importados e conferidos. O recibo ou a seleção da conexão não foi concluído. Preserve o destino e confira a configuração antes de repetir."
