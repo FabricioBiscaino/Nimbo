@@ -39,12 +39,14 @@ const source = createDatabase(sourceUrl),
   target = createDatabase(targetUrl);
 let committed = false;
 let preparingSchema = false;
+let stage = "consulta de destino";
 try {
   if (savedTarget) {
     const tables = await target.$queryRawUnsafe<{ total: bigint }[]>(
       "SELECT COUNT(*) AS total FROM information_schema.tables WHERE table_schema=DATABASE()",
     );
     if (Number(tables[0]?.total) === 0) {
+      await target.$disconnect();
       preparingSchema = true;
       execFileSync(
         process.execPath,
@@ -59,6 +61,7 @@ try {
       preparingSchema = false;
     }
   }
+  stage = "transferência dos registros";
   const report = await transferDatabase(
     source,
     target,
@@ -66,6 +69,7 @@ try {
     sourceUrl.startsWith("mysql:") ? "mysql" : "sqlite",
   );
   committed = true;
+  stage = "gravação do recibo e da conexão ativa";
   if (receiptPath)
     writeFileSync(
       receiptPath,
@@ -81,6 +85,11 @@ try {
   if (savedTarget) activateConnection(home, savedTarget.id);
   console.info(JSON.stringify(report));
 } catch (failure) {
+  const code = failure && typeof failure === "object" && "code" in failure ? String(failure.code) : "SEM_CODIGO";
+  const safeCode = /^[A-Z0-9_]{1,40}$/.test(code) ? code : "SEM_CODIGO";
+  console.error(`Etapa da falha: ${stage}. Código: ${safeCode}.`);
+  const knownMessages = ["A origem possui tabelas ou colunas fora do modelo.", "Destino contém registros além do catálogo inicial.", "A conferência integral dos dados falhou."];
+  if (failure instanceof Error && knownMessages.some(message => failure.message.startsWith(message))) console.error(failure.message);
   if (preparingSchema)
     console.error("Falha ao preparar o esquema MySQL. " + diagnostic(failure, { ...process.env, DATABASE_URL: targetUrl, PASSWORD: decodeURIComponent(new URL(targetUrl).password) }));
   console.error(
