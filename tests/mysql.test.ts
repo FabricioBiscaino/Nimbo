@@ -178,7 +178,7 @@ test(
       );
       assert.equal(imageDigest(await readImage(target)), initialTarget);
       const connectionCheck = await testMysqlConnection(mysqlUrl!);
-      assert.match(connectionCheck.version, /^8\./);
+      assert.match(connectionCheck.version, /^(?:8\.|9\.0(?:\.|$))/);
       const report = transferUsingSavedConnection();
       assert.equal(report.tables, orderedModels.length);
       assert.equal(imageDigest(await readImage(target)), original);

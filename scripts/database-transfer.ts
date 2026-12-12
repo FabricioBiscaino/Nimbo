@@ -8,9 +8,9 @@ import {
 } from "./database-configuration.mjs";
 import { diagnostic } from "./discloud/diagnostics.mjs";
 import { databaseIdentity } from "./discloud/mysql-cutover.mjs";
-import { createDatabase } from "../src/database.js";
-import { databaseUrl } from "../src/config.js";
-import { transferDatabase } from "../src/database-transfer.js";
+import { createDatabase } from "../dist/database.js";
+import { databaseUrl } from "../dist/config.js";
+import { transferDatabase } from "../dist/database-transfer.js";
 
 // Credentials are accepted only through environment variables, never command arguments.
 if (!process.argv.includes("--confirm-stopped"))

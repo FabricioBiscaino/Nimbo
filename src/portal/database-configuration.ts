@@ -24,7 +24,7 @@ export async function testMysqlConnection(url: string) {
     const rows = await connection.query(
       "SELECT VERSION() AS version, DATABASE() AS name",
     );
-    if (!/^8\./u.test(String(rows[0].version)))
+    if (!/^(?:8\.|9\.0(?:\.|$))/u.test(String(rows[0].version)))
       throw new Error("Versão incompatível");
     const tables = await connection.query(
       "SELECT COUNT(*) AS total FROM information_schema.tables WHERE table_schema=DATABASE()",
@@ -36,7 +36,7 @@ export async function testMysqlConnection(url: string) {
   } catch {
     throw new HttpError(
       400,
-      "Não foi possível validar o MySQL 8. Confira as credenciais, a VLAN e o cluster da aplicação.",
+      "Não foi possível validar o MySQL 8 ou 9.0. Confira as credenciais, a VLAN e o cluster da aplicação.",
     );
   } finally {
     await connection?.end();

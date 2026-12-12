@@ -24,6 +24,7 @@ test("configuração MySQL no portal protege credenciais, acesso, destino e ativ
       .allowPublicKeyRetrieval,
     true,
   );
+  assert.equal(mysqlConnectionOptions("mysql://user:password@mysql_qa:3306/nimbo").allowPublicKeyRetrieval, true);
   const publicOptions = mysqlConnectionOptions(
     "mysql://user:password@database.example.com:3306/nimbo",
   );

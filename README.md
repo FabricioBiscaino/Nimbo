@@ -239,7 +239,7 @@ npm.cmd run db:migrate -- --name descricao_da_alteracao
 npm.cmd run db:generate
 ```
 
-O Administrador pode testar e salvar a conexão MySQL em **Atualizações → Banco de dados**, com credenciais criptografadas no volume persistente. A migração pode consumir essa configuração durante a manutenção. O Nimbo possui suporte preparado para MySQL 8.4 na Discloud, com histórico próprio em `prisma/mysql/migrations` e transferência transacional em ambos os sentidos. A preparação e o rollback devem ser homologados antes da mudança de produção. Consulte [o procedimento de MySQL](HOSPEDAGEM-DISCLOUD.md#preparação-de-mysql-na-discloud).
+O Administrador pode testar e salvar a conexão MySQL em **Atualizações → Banco de dados**, com credenciais criptografadas no volume persistente. A migração pode consumir essa configuração durante a manutenção. O Nimbo possui suporte preparado para MySQL 8.4 e 9.0 na Discloud, com histórico próprio em `prisma/mysql/migrations` e transferência transacional em ambos os sentidos. A preparação e o rollback devem ser homologados antes da mudança de produção. Consulte [o procedimento de MySQL](HOSPEDAGEM-DISCLOUD.md#preparação-de-mysql-na-discloud).
 
 O esquema lógico de `prisma/schema.prisma` continua sendo a origem das relações. `npm run db:generate` gera os dois clientes e atualiza o esquema MySQL com tipos nativos. Cada alteração estrutural requer uma migração versionada para cada provedor. A 1FN mantém campos escalares e associações em linhas próprias. A 2FN mantém os atributos vinculados à chave completa das associações. A 3FN mantém dados de conta, cargos, permissões, planos e preços em suas respectivas entidades, referenciadas por chaves estrangeiras. O catálogo inicial MySQL equivale ao resultado das migrações SQLite.
 

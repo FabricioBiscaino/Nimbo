@@ -20,7 +20,7 @@ export function connectionUrl(value) {
   const { host, port, database, username, password } = value;
   if (
     typeof host !== "string" ||
-    !/^[a-zA-Z0-9][a-zA-Z0-9.-]{0,252}$/.test(host) ||
+    !/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,252}$/.test(host) ||
     host.includes("..") ||
     !Number.isInteger(port) ||
     port < 1 ||
@@ -115,6 +115,7 @@ export function mysqlConnectionOptions(value) {
     throw new Error("Use a URL MySQL privada sem parâmetros.");
   const host = url.hostname.replace(/^\[|\]$/g, "");
   const privateHost =
+    /^[a-z0-9_][a-z0-9_-]{0,24}$/i.test(host) ||
     host === "localhost" ||
     host === "::1" ||
     host.endsWith(".discloud") ||
