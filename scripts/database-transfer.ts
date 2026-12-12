@@ -20,7 +20,7 @@ const source = createDatabase(sourceUrl),
   target = createDatabase(targetUrl);
 let committed = false;
 try {
-  const report = await transferDatabase(source, target);
+  const report = await transferDatabase(source, target, undefined, sourceUrl.startsWith("mysql:") ? "mysql" : "sqlite");
   committed = true;
   if (process.env.NIMBO_TRANSFER_RECEIPT)
     writeFileSync(

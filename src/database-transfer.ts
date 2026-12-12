@@ -124,11 +124,26 @@ function assertInitialCatalog(image: DatabaseImage) {
       );
   }
 }
+async function assertKnownSchema(database: PrismaClient, provider: "sqlite" | "mysql") {
+  const columns = await database.$queryRawUnsafe<{ name: string; column_name: string }[]>(
+    provider === "mysql"
+      ? "SELECT TABLE_NAME AS name, COLUMN_NAME AS column_name FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE()"
+      : "SELECT m.name, p.name AS column_name FROM sqlite_master m JOIN pragma_table_info(m.name) p WHERE m.type='table'",
+  );
+  for (const column of columns) {
+    if (column.name === "_prisma_migrations" || (provider === "sqlite" && column.name.startsWith("sqlite_"))) continue;
+    const model = models.find(model => model.dbName === column.name);
+    if (!model?.fields.some(field => field.kind !== "object" && field.dbName === column.column_name))
+      throw new Error("A origem possui tabelas ou colunas fora do modelo. Adapte a transferência antes de continuar.");
+  }
+}
 export async function transferDatabase(
   source: PrismaClient,
   target: PrismaClient,
   beforeCommit?: () => void,
+  sourceProvider: "sqlite" | "mysql" = "sqlite",
 ) {
+  await assertKnownSchema(source, sourceProvider);
   // Both applications must be stopped. The source transaction provides one consistent image.
   const image = await source.$transaction((tx) => readImage(tx), {
     isolationLevel: "Serializable",

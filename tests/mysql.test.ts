@@ -119,7 +119,10 @@ test(
         values[model.name] = await api.create({ data });
       }
       const original = imageDigest(await readImage(source));
-      const initialTarget = imageDigest(await readImage(target));
+      await source.$executeRawUnsafe("CREATE TABLE legacy_data (id TEXT PRIMARY KEY)");
+    await assert.rejects(transferDatabase(source, target), /fora do modelo/);
+    await source.$executeRawUnsafe("DROP TABLE legacy_data");
+    const initialTarget = imageDigest(await readImage(target));
       await assert.rejects(
         transferDatabase(source, target, () => {
           throw new Error("Falha injetada antes do commit");
@@ -343,7 +346,7 @@ test(
         },
       });
       const current = imageDigest(await readImage(target));
-      await transferDatabase(target, rollback);
+      await transferDatabase(target, rollback, undefined, "mysql");
       assert.equal(imageDigest(await readImage(rollback)), current);
       assert.equal(
         await rollback.auditEvent.count({ where: { action: "POST_CUTOVER" } }),

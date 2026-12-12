@@ -82,7 +82,7 @@ Prepare uma base MySQL nova usando a versão aprovada e `DATABASE_URL` de destin
 - `NIMBO_TRANSFER_TARGET` com a URL privada do MySQL.
 - `NIMBO_TRANSFER_RECEIPT` com `/home/discloud/nimbo/work/mysql-transfer.json`.
 
-Execute `npm run db:transfer -- --confirm-stopped`. O transferidor aceita um destino vazio ou com o catálogo inicial intacto, substitui esse catálogo em uma única transação e compara todos os campos de todas as tabelas antes do commit. IDs, hashes, tokens criptografados, sessões, contratos, faturas e preços originais são preservados. Uma falha reverte a transação de dados. Os registros da origem permanecem disponíveis para recuperação. O histórico `_prisma_migrations` permanece específico de cada provedor.
+Execute `npm run db:transfer -- --confirm-stopped`. Tabelas ou colunas da origem fora do modelo recusam a transferência para permitir adaptar a preservação desses registros. O transferidor aceita um destino vazio ou com o catálogo inicial intacto, substitui esse catálogo em uma única transação e compara todos os campos de todas as tabelas antes do commit. IDs, hashes, tokens criptografados, sessões, contratos, faturas e preços originais são preservados. Uma falha reverte a transação de dados. Os registros da origem permanecem disponíveis para recuperação. O histórico `_prisma_migrations` permanece específico de cada provedor.
 
 O recibo contém contagens e hash, sem registros privados. Se sua gravação falhar depois do commit, preserve a base importada e investigue o caminho do recibo antes de repetir. O destino populado recusa nova importação. A ferramenta carrega a imagem completa em memória e possui timeout de dez minutos por transação. Dimensione o ambiente de manutenção conforme o volume real antes de executar.
 
