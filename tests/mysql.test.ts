@@ -158,7 +158,7 @@ test(
         assertMysqlCutover(
           process.cwd(),
           migrationHome,
-          mysqlUrl!.replace(/nimbo_lab[0-9]*$/, "another_database"),
+          new URL("/another_database", mysqlUrl!).href,
         ),
         /difere/,
       );
