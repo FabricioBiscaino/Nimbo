@@ -90,7 +90,7 @@ try {
   console.error(`Etapa da falha: ${stage}. Código: ${safeCode}.`);
   const knownMessages = ["A origem possui tabelas ou colunas fora do modelo.", "Destino contém registros além do catálogo inicial.", "A conferência integral dos dados falhou."];
   if (failure instanceof Error && knownMessages.some(message => failure.message.startsWith(message))) console.error(failure.message);
-  if (preparingSchema)
+  if (preparingSchema || stage === "consulta de destino")
     console.error("Falha ao preparar o esquema MySQL. " + diagnostic(failure, { ...process.env, DATABASE_URL: targetUrl, PASSWORD: decodeURIComponent(new URL(targetUrl).password) }));
   console.error(
     committed
