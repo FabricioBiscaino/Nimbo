@@ -54,10 +54,9 @@ export class DatabaseConfiguration {
   ) {}
   status() {
     const saved = savedConnection(this.home, this.encryptionKey);
-    const active = savedConnection(this.home, this.encryptionKey, true);
     const url = saved ? new URL(saved.url) : null;
     return {
-      provider: (process.env.DATABASE_URL || active?.url || "file:").startsWith(
+      provider: (process.env.DATABASE_URL || "file:").startsWith(
         "mysql:",
       )
         ? "mysql"
@@ -69,7 +68,9 @@ export class DatabaseConfiguration {
       database: url?.pathname.slice(1) ?? "nimbo",
       username: url ? decodeURIComponent(url.username) : "",
       passwordSaved: Boolean(saved),
-      environmentOverride: Boolean(process.env.DATABASE_URL),
+      environmentOverride:
+        process.env.NIMBO_DATABASE_SOURCE === "environment" ||
+        (!process.env.NIMBO_DATABASE_SOURCE && Boolean(process.env.DATABASE_URL)),
       testedAt: saved?.testedAt ?? null,
     };
   }

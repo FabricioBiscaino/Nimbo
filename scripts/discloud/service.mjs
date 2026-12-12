@@ -101,6 +101,7 @@ export async function main({
   const home = realpathSync(homePath);
   assertVolume(home);
   mkdirSync(inside(home, "data"), { recursive: true, mode: 0o700 });
+  const databaseSource = process.env.DATABASE_URL ? "environment" : "portal";
   const selectedUrl = activeDatabaseUrl(home);
   const mysql = selectedUrl?.startsWith("mysql:");
   const url = mysql
@@ -112,6 +113,7 @@ export async function main({
     );
   Object.assign(process.env, {
     DATABASE_URL: url,
+    NIMBO_DATABASE_SOURCE: selectedUrl ? databaseSource : "sqlite",
     NIMBO_HOME: home,
     HOST: process.env.HOST || "0.0.0.0",
     PORT: process.env.PORT || "8080",
