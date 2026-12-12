@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { activeDatabaseUrl } from "../database-configuration.mjs";
 import { fork, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
@@ -100,9 +101,10 @@ export async function main({
   const home = realpathSync(homePath);
   assertVolume(home);
   mkdirSync(inside(home, "data"), { recursive: true, mode: 0o700 });
-  const mysql = process.env.DATABASE_URL?.startsWith("mysql:");
+  const selectedUrl = activeDatabaseUrl(home);
+  const mysql = selectedUrl?.startsWith("mysql:");
   const url = mysql
-    ? process.env.DATABASE_URL
+    ? selectedUrl
     : `file:${inside(home, "data", "nimbo.db").replaceAll("\\", "/")}`;
   if (process.env.DATABASE_URL && process.env.DATABASE_URL !== url)
     throw new Error(

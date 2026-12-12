@@ -40,6 +40,8 @@ import { registerActivityRoutes } from "./activity.js";
 import { accessFor, authorizeAdmin, portalUser } from "./authorization.js";
 import { can } from "../admin-permissions.js";
 import { registerRoleRoutes } from "./roles.js";
+import { registerDatabaseRoutes } from "./database-configuration.js";
+import type { DatabaseConfiguration } from "./database-configuration.js";
 import { registerSupportRoutes } from "./support.js";
 
 export interface PortalOptions {
@@ -53,6 +55,7 @@ export interface PortalOptions {
   discord?: DiscordAccess;
   mailer?: PortalMailer;
   updates?: PortalUpdates;
+  databaseConfiguration?: DatabaseConfiguration;
   maintenance?: () => boolean;
 }
 
@@ -911,6 +914,7 @@ export function createPortalApp(options: PortalOptions) {
   );
   registerActivityRoutes(app, database, (user) => discord.synchronize(user));
   registerUpdateRoutes(app, database, options.updates);
+  registerDatabaseRoutes(app, database, options.databaseConfiguration);
   registerBillingRoutes(app, billing);
   app.use("/api", () => {
     throw new HttpError(404, "Esta operação não foi encontrada.");

@@ -83,6 +83,11 @@ export function authorizeAdmin(request: Request, access: AdminAccess) {
     (method === "PATCH" && path === "/account")
   )
     return;
+  if (path.startsWith("/database/")) {
+    if (!access.fullAccess)
+      throw new HttpError(403, "Esta ação exige o cargo Administrador.");
+    return;
+  }
   if (path.startsWith("/admin-roles")) {
     require("ROLES_MANAGE");
     return;

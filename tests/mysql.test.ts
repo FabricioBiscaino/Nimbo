@@ -14,6 +14,11 @@ import {
 } from "../src/database-transfer.js";
 import { hashPassword, newSession } from "../src/portal/auth.js";
 import { SettingsRepository } from "../src/settings.js";
+import { testMysqlConnection } from "../src/portal/database-configuration.js";
+import {
+  saveConnection,
+  activeDatabaseUrl,
+} from "../scripts/database-configuration.mjs";
 import { createPortalApp } from "../src/portal/app.js";
 import { randomUUID } from "node:crypto";
 import { CloudController } from "../scripts/discloud/controller.mjs";
@@ -45,7 +50,7 @@ test(
     const home = mkdtempSync(resolve("work/mysql-test-"));
     const sqliteUrl = databaseUrl(`file:${join(home, "source.db")}`);
     const rollbackUrl = databaseUrl(`file:${join(home, "rollback.db")}`);
-    for (const url of [sqliteUrl, rollbackUrl, mysqlUrl!])
+    for (const url of [sqliteUrl, rollbackUrl])
       execFileSync(
         process.execPath,
         ["node_modules/prisma/build/index.js", "migrate", "deploy"],
@@ -55,7 +60,48 @@ test(
       target = createDatabase(mysqlUrl!),
       rollback = createDatabase(rollbackUrl);
     const server = createServer();
+    function transferUsingSavedConnection() {
+      const configurationHome = mkdtempSync(
+        resolve("work/mysql-saved-target-test-"),
+      );
+      const encryptionKey = "d".repeat(64);
+      saveConnection(configurationHome, mysqlUrl!, encryptionKey);
+      execFileSync(
+        process.execPath,
+        [
+          "--import",
+          "tsx",
+          "scripts/database-transfer.ts",
+          "--confirm-stopped",
+        ],
+        {
+          env: {
+            ...process.env,
+            NIMBO_HOME: configurationHome,
+            NIMBO_TRANSFER_SOURCE: sqliteUrl,
+            NIMBO_TRANSFER_TARGET: "",
+            NIMBO_TRANSFER_RECEIPT: "",
+            DISCORD_TOKEN_ENCRYPTION_KEY: encryptionKey,
+          },
+          stdio: "pipe",
+        },
+      );
+      assert.equal(
+        activeDatabaseUrl(configurationHome, {
+          DISCORD_TOKEN_ENCRYPTION_KEY: encryptionKey,
+        }),
+        mysqlUrl,
+      );
+      return JSON.parse(
+        readFileSync(
+          join(configurationHome, "work/mysql-transfer.json"),
+          "utf8",
+        ),
+      );
+    }
     try {
+      // Start with a completely empty MySQL and exercise automatic schema preparation.
+      transferUsingSavedConnection();
       assert.equal(
         await target.user.count(),
         0,
@@ -119,17 +165,21 @@ test(
         values[model.name] = await api.create({ data });
       }
       const original = imageDigest(await readImage(source));
-      await source.$executeRawUnsafe("CREATE TABLE legacy_data (id TEXT PRIMARY KEY)");
-    await assert.rejects(transferDatabase(source, target), /fora do modelo/);
-    await source.$executeRawUnsafe("DROP TABLE legacy_data");
-    const initialTarget = imageDigest(await readImage(target));
+      await source.$executeRawUnsafe(
+        "CREATE TABLE legacy_data (id TEXT PRIMARY KEY)",
+      );
+      await assert.rejects(transferDatabase(source, target), /fora do modelo/);
+      await source.$executeRawUnsafe("DROP TABLE legacy_data");
+      const initialTarget = imageDigest(await readImage(target));
       await assert.rejects(
         transferDatabase(source, target, () => {
           throw new Error("Falha injetada antes do commit");
         }),
       );
       assert.equal(imageDigest(await readImage(target)), initialTarget);
-      const report = await transferDatabase(source, target);
+      const connectionCheck = await testMysqlConnection(mysqlUrl!);
+      assert.match(connectionCheck.version, /^8\./);
+      const report = transferUsingSavedConnection();
       assert.equal(report.tables, orderedModels.length);
       assert.equal(imageDigest(await readImage(target)), original);
       await assert.rejects(transferDatabase(source, target), /Destino contém/);

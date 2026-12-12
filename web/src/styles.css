@@ -4193,3 +4193,36 @@ tbody tr:hover {
     width: 100%;
   }
 }
+.database-settings {
+  padding: 24px;
+}
+.database-settings h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.database-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.database-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.database-fields input {
+  width: 100%;
+  min-width: 0;
+}
+.database-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .database-fields {
+    grid-template-columns: 1fr;
+  }
+}

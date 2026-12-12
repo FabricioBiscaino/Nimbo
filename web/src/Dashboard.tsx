@@ -481,7 +481,11 @@ export function Dashboard({
             <UpdateNotice status={updates.status} />
           )}
           {admin && allowed(page) && page === "updates" && (
-            <Updates state={updates} canApply={can(access, "UPDATES_APPLY")} />
+            <Updates
+              state={updates}
+              canApply={can(access, "UPDATES_APPLY")}
+              canConfigureDatabase={Boolean(access?.fullAccess)}
+            />
           )}
           {error && page !== "updates" && (
             <div className="form-error" role="alert">
